@@ -2,12 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const bodyparser = require("body-parser"); // parses the data sent between the servers
 
-// Load environment variables from project root .env for local development
-try {
-    require('dotenv').config();
-} catch (e) {
-    // dotenv may be missing in some environments; ignore if not available
-}
+import { STRIPE_SECRET } from "../config/env.js"
 
 const app = express();
 app.use(express.static('public'));
@@ -16,7 +11,7 @@ app.use(bodyparser.json({}));
 app.use(cors({ origin: true, credentials: true }));
 
 // Read Stripe secret from environment variable. Set STRIPE_SECRET in your local .env
-const stripe = require('stripe')(process.env.STRIPE_SECRET);
+const stripe = require('stripe')(STRIPE_SECRET);
 
 app.post('/checkout', async (req, res, next) => {
     try {
